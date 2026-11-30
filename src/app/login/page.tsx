@@ -9,7 +9,7 @@ import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
 import { FrostedGlassCard } from '@/components/ui/FrostedGlassCard';
 import { PillButton } from '@/components/ui/PillButton';
 import { toast } from '@/store/toast-store';
-import { api } from '@/services/api';
+import { api, resetDemoDatabase } from '@/services/api';
 import {
   UserPlus,
   ArrowRight,
@@ -179,8 +179,19 @@ export default function LoginPage() {
       </main>
 
       {/* Footer */}
-      <footer className="py-4 text-center text-[11px] text-text-muted border-t border-white/5">
-        DocNode Hospital OS — HIPAA & GDPR Compliant Medical Neural Network v4.8
+      <footer className="py-4 text-center text-[11px] text-text-muted border-t border-white/5 flex items-center justify-center gap-3">
+        <span>DocNode Hospital OS — HIPAA & GDPR Compliant Medical Neural Network v4.8</span>
+        <span aria-hidden="true">·</span>
+        <button
+          type="button"
+          onClick={() => {
+            resetDemoDatabase();
+            toast.info('Demo Data Reset', 'Local workspace restored to initial sample hospital data.');
+          }}
+          className="text-text-secondary hover:text-accent underline underline-offset-2 transition-colors cursor-pointer"
+        >
+          Reset Demo Data
+        </button>
       </footer>
     </div>
   );

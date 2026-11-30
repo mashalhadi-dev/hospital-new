@@ -1,5 +1,4 @@
 import { create } from 'zustand';
-import axios from 'axios';
 import { api, type BackendUser } from '@/services/api';
 import type { User, UserRole } from '@/types/user';
 
@@ -90,27 +89,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       localStorage.removeItem('accessToken');
       localStorage.removeItem('docnode_user');
       set({ user: null, token: null, isAuthenticated: false, hydrated: true });
-    } catch (error: unknown) {
-      if (axios.isAxiosError(error) && error.response?.status !== 401) {
-        const storedToken = localStorage.getItem('accessToken');
-        const storedUserRaw = localStorage.getItem('docnode_user');
-        if (storedToken && storedUserRaw) {
-          try {
-            const storedUser = JSON.parse(storedUserRaw) as User;
-            if (isUserRole(storedUser.role)) {
-              set({
-                user: storedUser,
-                token: storedToken,
-                isAuthenticated: true,
-                hydrated: true,
-              });
-              return;
-            }
-          } catch {
-            // Invalid persisted session is cleared below.
-          }
-        }
-      }
+    } catch {
       localStorage.removeItem('accessToken');
       localStorage.removeItem('docnode_user');
       set({ user: null, token: null, isAuthenticated: false, hydrated: true });
